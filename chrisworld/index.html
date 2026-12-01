@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ChrisWorld — Learn Portuguese in Brazil | OrcasDesk</title>
-  <meta name="description" content="ChrisWorld: Portuguese lessons for international students living in Brazil. 2-day plan for R$ 50." />
+  <meta name="description" content="ChrisWorld: Portuguese classes for international students in Brazil. 2-day plan, Mondays & Saturdays at UFSM – R$ 50." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -12,43 +12,86 @@
 </head>
 <body>
 
-  <!-- Top bar back to OrcasDesk -->
+  <!-- Top bar -->
   <div class="topbar">
-    <a href="/">← OrcasDesk</a>
-    <span>ChrisWorld is a project hosted by OrcasDesk</span>
+    <span data-i18n="top_by">A project by</span>
+    <a href="https://www.orcasdesk.com">OrcasDesk</a>
   </div>
 
+  <!-- Header -->
   <header class="nav">
     <a href="#top" class="logo">Chris<span>World</span></a>
-    <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
-    <nav class="links">
-      <a href="#how">How it works</a>
-      <a href="#plan">Plan</a>
-      <a href="#teach">Teach with us</a>
-      <a href="#contact" class="btn btn-small">Talk to us</a>
-    </nav>
+
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <span class="globe" aria-hidden="true">🌐</span>
+        <button data-lang="en">EN</button>
+        <button data-lang="pt">PT</button>
+        <button data-lang="es">ES</button>
+        <button data-lang="fr">FR</button>
+      </div>
+      <a href="#contact" class="btn btn-small desktop-only" data-i18n="cta_talk">Talk to us</a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </header>
+
+  <!-- Side menu -->
+  <div class="overlay" hidden></div>
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="logo">Chris<span>World</span></span>
+      <button class="close-btn" aria-label="Close menu">✕</button>
+    </div>
+
+    <nav class="drawer-links">
+      <a href="#top"><span>🏠</span><b data-i18n="m_home">Home</b></a>
+      <a href="#plan"><span>📅</span><b data-i18n="m_plan">2-Day Plan</b></a>
+      <a href="#how"><span>🧭</span><b data-i18n="m_how">How it works</b></a>
+      <a href="#about"><span>👋</span><b data-i18n="m_about">About us</b></a>
+      <a href="#teach"><span>🎓</span><b data-i18n="m_teach">Be a teacher</b></a>
+      <a href="#contact"><span>💬</span><b data-i18n="m_contact">Contact us</b></a>
+      <a href="#report"><span>⚠️</span><b data-i18n="m_report">Report a problem</b></a>
+      <a href="#faq"><span>❓</span><b data-i18n="m_faq">FAQ</b></a>
+      <a href="#location"><span>📍</span><b data-i18n="m_location">Location</b></a>
+    </nav>
+
+    <div class="drawer-lang">
+      <p data-i18n="lang_label">Language</p>
+      <div class="lang-switch big" role="group" aria-label="Language">
+        <button data-lang="en">English</button>
+        <button data-lang="pt">Português</button>
+        <button data-lang="es">Español</button>
+        <button data-lang="fr">Français</button>
+      </div>
+    </div>
+
+    <div class="drawer-info">
+      <a class="phone-link" href="#">📞 (55) 99668-9852</a>
+      <a class="email-link" href="#">✉️ christech.sm@gmail.com</a>
+      <p>📍 Rua Roraima, 1000 — Santa Maria, RS</p>
+    </div>
+  </aside>
 
   <main id="top">
 
     <!-- HERO -->
     <section class="hero">
       <div class="hero-text">
-        <p class="eyebrow">For international students in Brazil 🇧🇷</p>
-        <h1>Speak Portuguese <em>like you live here</em> — because you do.</h1>
-        <p class="lead">Practical Portuguese for university life, the bus, the market, the bank and new friends. Taught by people who were once new to Brazil too.</p>
+        <p class="eyebrow" data-i18n="eyebrow">For international students in Brazil 🇧🇷</p>
+        <h1 data-i18n-html="hero_h1">Speak Portuguese <em>like you live here</em> — because you do.</h1>
+        <p class="lead" data-i18n="hero_lead">Practical Portuguese for university life, the bus, the market, the bank and new friends.</p>
 
         <div class="country-box">
-          <label for="country">Where are you from?</label>
-          <select id="country">
-            <option value="">Select your country…</option>
-          </select>
+          <label for="country" data-i18n="country_label">Where are you from?</label>
+          <select id="country"></select>
           <p id="greeting" class="greeting" aria-live="polite"></p>
         </div>
 
         <div class="hero-cta">
-          <a href="#plan" class="btn">Start the 2-day plan — R$ 50</a>
-          <a href="#contact" class="btn btn-ghost">Talk to us</a>
+          <a href="#plan" class="btn" data-i18n="cta_plan">Join the 2-day plan — R$ 50</a>
+          <a href="#contact" class="btn btn-ghost" data-i18n="cta_talk">Talk to us</a>
         </div>
       </div>
 
@@ -62,22 +105,22 @@
 
     <!-- HOW IT WORKS -->
     <section id="how" class="section">
-      <h2>How it works</h2>
+      <h2 data-i18n="m_how">How it works</h2>
       <div class="steps">
         <div class="step">
           <span class="num">1</span>
-          <h3>Pick your country</h3>
-          <p>We match you with a teacher who understands your language and where you're coming from.</p>
+          <h3 data-i18n="s1t">Pick your country</h3>
+          <p data-i18n="s1p"></p>
         </div>
         <div class="step">
           <span class="num">2</span>
-          <h3>Book 2 days</h3>
-          <p>Two focused sessions built around your real life in Brazil — classes, paperwork, daily errands.</p>
+          <h3 data-i18n="s2t">Come on Monday &amp; Saturday</h3>
+          <p data-i18n="s2p"></p>
         </div>
         <div class="step">
           <span class="num">3</span>
-          <h3>Start talking</h3>
-          <p>Leave with phrases you'll use the same day, plus a short guide to keep practicing.</p>
+          <h3 data-i18n="s3t">Start talking</h3>
+          <p data-i18n="s3p"></p>
         </div>
       </div>
     </section>
@@ -85,76 +128,92 @@
     <!-- PLAN -->
     <section id="plan" class="section plan-section">
       <div class="plan-card">
-        <p class="tag">Most popular</p>
-        <h2>2-Day Starter Plan</h2>
+        <p class="tag" data-i18n="tag">Starter plan</p>
+        <h2 data-i18n="m_plan">2-Day Plan</h2>
         <p class="price"><span>R$</span>50</p>
-        <p class="price-note">one-time payment · 2 sessions</p>
+        <p class="price-note" data-i18n="price_note">one-time payment · 2 classes</p>
+
+        <div class="when-where">
+          <div><small data-i18n="when_label">When</small><strong data-i18n="when_val">Mondays &amp; Saturdays</strong></div>
+          <div><small data-i18n="where_label">Where</small><strong data-i18n="where_val">In person · UFSM – School Arena</strong></div>
+        </div>
+
         <ul class="features">
-          <li>2 live lessons with a teacher</li>
-          <li>Survival Portuguese: greetings, numbers, directions, shopping</li>
-          <li>University vocabulary (RU, matrícula, prova, aula…)</li>
-          <li>Pronunciation practice for Brazilian sounds</li>
-          <li>PDF phrase guide to keep</li>
+          <li data-i18n="f1"></li>
+          <li data-i18n="f2"></li>
+          <li data-i18n="f3"></li>
+          <li data-i18n="f4"></li>
         </ul>
       </div>
 
       <form id="enrollForm" class="form-card" novalidate>
-        <h3>Book your 2 days</h3>
-        <label>Full name
+        <h3 data-i18n="enroll_title">Sign up for the 2-day plan</h3>
+        <label><span data-i18n="l_name">Full name</span>
           <input type="text" name="name" required />
         </label>
-        <label>Country
-          <select name="country" id="enrollCountry" required></select>
+        <label><span data-i18n="l_country">Country</span>
+          <select name="country" class="country-select" required></select>
         </label>
-        <label>WhatsApp or e-mail
+        <label><span data-i18n="l_contact">WhatsApp or e-mail</span>
           <input type="text" name="contact" required />
         </label>
-        <label>Your Portuguese level
+        <label><span data-i18n="l_level">Your Portuguese level</span>
           <select name="level">
-            <option>Zero — I'm a total beginner</option>
-            <option>A little — I know some words</option>
-            <option>Basic — I can have simple conversations</option>
+            <option data-i18n="lv1">Zero — total beginner</option>
+            <option data-i18n="lv2">A little — I know some words</option>
+            <option data-i18n="lv3">Basic — simple conversations</option>
           </select>
         </label>
-        <label>Preferred days
-          <input type="text" name="days" placeholder="e.g. Saturday and Sunday mornings" />
+        <label><span data-i18n="l_start">Which week do you want to start?</span>
+          <select name="start">
+            <option data-i18n="st1">This week</option>
+            <option data-i18n="st2">Next week</option>
+            <option data-i18n="st3">Not sure yet</option>
+          </select>
         </label>
-        <button type="submit" class="btn">Book via WhatsApp</button>
+        <button type="submit" class="btn" data-i18n="btn_book">Sign up via WhatsApp</button>
         <p class="form-msg" aria-live="polite"></p>
       </form>
     </section>
 
+    <!-- ABOUT -->
+    <section id="about" class="section about">
+      <h2 data-i18n="m_about">About us</h2>
+      <p data-i18n="about_p1"></p>
+      <p data-i18n="about_p2"></p>
+    </section>
+
     <!-- TEACH -->
-    <section id="teach" class="section">
+    <section id="teach" class="section teach">
       <div class="split">
         <div>
-          <h2>Want to teach with us?</h2>
-          <p>Are you Brazilian or fluent in Portuguese and speak another language too? Help international students feel at home — and earn on your own schedule.</p>
+          <h2 data-i18n="teach_title">Want to teach with us?</h2>
+          <p data-i18n="teach_p"></p>
           <ul class="checks">
-            <li>Flexible hours</li>
-            <li>Online or in person</li>
-            <li>Bonus if you speak English, French, Spanish, Arabic or another language</li>
+            <li data-i18n="t1"></li>
+            <li data-i18n="t2"></li>
+            <li data-i18n="t3"></li>
           </ul>
         </div>
 
         <form id="teachForm" class="form-card" novalidate>
-          <h3>Apply to be a teacher</h3>
-          <label>Full name
+          <h3 data-i18n="teach_form">Apply to be a teacher</h3>
+          <label><span data-i18n="l_name">Full name</span>
             <input type="text" name="name" required />
           </label>
-          <label>WhatsApp or e-mail
+          <label><span data-i18n="l_contact">WhatsApp or e-mail</span>
             <input type="text" name="contact" required />
           </label>
-          <label>City
-            <input type="text" name="city" placeholder="e.g. Santa Maria – RS" />
+          <label><span data-i18n="l_city">City</span>
+            <input type="text" name="city" placeholder="Santa Maria – RS" />
           </label>
-          <label>Languages you speak
-            <input type="text" name="languages" placeholder="e.g. Portuguese, English" required />
+          <label><span data-i18n="l_langs">Languages you speak</span>
+            <input type="text" name="languages" required />
           </label>
-          <label>Teaching experience
-            <textarea name="experience" rows="3" placeholder="Tell us a little about yourself"></textarea>
+          <label><span data-i18n="l_exp">Teaching experience</span>
+            <textarea name="experience" rows="3" data-i18n-ph="ph_exp"></textarea>
           </label>
-          <button type="submit" class="btn">Send application</button>
+          <button type="submit" class="btn" data-i18n="btn_apply">Send application</button>
           <p class="form-msg" aria-live="polite"></p>
         </form>
       </div>
@@ -162,37 +221,100 @@
 
     <!-- CONTACT -->
     <section id="contact" class="section contact">
-      <h2>Talk to us</h2>
-      <p>Questions about the R$ 50 plan, schedules or anything else? We reply fast on WhatsApp.</p>
+      <h2 data-i18n="m_contact">Contact us</h2>
+      <p class="sub" data-i18n="contact_p"></p>
 
-      <form id="contactForm" class="form-card wide" novalidate>
-        <div class="row">
-          <label>Name
-            <input type="text" name="name" required />
+      <div class="contact-grid">
+        <form id="contactForm" class="form-card" novalidate>
+          <div class="row">
+            <label><span data-i18n="l_name">Name</span>
+              <input type="text" name="name" required />
+            </label>
+            <label><span data-i18n="l_country">Country</span>
+              <select name="country" class="country-select"></select>
+            </label>
+          </div>
+          <label><span data-i18n="l_message">Message</span>
+            <textarea name="message" rows="4" required data-i18n-ph="ph_message"></textarea>
           </label>
-          <label>Country
-            <select name="country" id="contactCountry"></select>
-          </label>
+          <div class="row-buttons">
+            <button type="submit" class="btn" data-i18n="btn_wa">Send on WhatsApp</button>
+            <button type="button" id="emailBtn" class="btn btn-ghost" data-i18n="btn_email">Send by e-mail</button>
+          </div>
+          <p class="form-msg" aria-live="polite"></p>
+        </form>
+
+        <div class="info-card">
+          <div><small data-i18n="i_phone">Phone / WhatsApp</small><a class="phone-link" href="#">(55) 99668-9852</a></div>
+          <div><small>E-mail</small><a class="email-link" href="#">christech.sm@gmail.com</a></div>
+          <div><small data-i18n="i_address">Address</small><span>Rua Roraima, 1000 — Santa Maria, RS</span></div>
         </div>
-        <label>Message
-          <textarea name="message" rows="4" required placeholder="Hi! I'd like to know more about the 2-day plan…"></textarea>
+      </div>
+    </section>
+
+    <!-- REPORT -->
+    <section id="report" class="section report">
+      <h2 data-i18n="m_report">Report a problem</h2>
+      <p class="sub" data-i18n="report_p"></p>
+
+      <form id="reportForm" class="form-card narrow" novalidate>
+        <label><span data-i18n="l_type">What is it about?</span>
+          <select name="type">
+            <option data-i18n="rt1">A class</option>
+            <option data-i18n="rt2">A teacher</option>
+            <option data-i18n="rt3">Payment</option>
+            <option data-i18n="rt4">The website</option>
+            <option data-i18n="rt5">Other</option>
+          </select>
         </label>
-        <div class="row-buttons">
-          <button type="submit" class="btn">Send on WhatsApp</button>
-          <button type="button" id="emailBtn" class="btn btn-ghost">Send by e-mail</button>
-        </div>
+        <label><span data-i18n="l_details">What happened?</span>
+          <textarea name="details" rows="4" required></textarea>
+        </label>
+        <label><span data-i18n="l_contact_opt">Your contact (optional)</span>
+          <input type="text" name="contact" />
+        </label>
+        <button type="submit" class="btn btn-warn" data-i18n="btn_report">Send report</button>
         <p class="form-msg" aria-live="polite"></p>
       </form>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <h2 data-i18n="m_faq">FAQ</h2>
+      <div class="faq">
+        <details><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
+        <details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details>
+        <details><summary data-i18n="q3"></summary><p data-i18n="a3"></p></details>
+        <details><summary data-i18n="q4"></summary><p data-i18n="a4"></p></details>
+      </div>
+    </section>
+
+    <!-- LOCATION -->
+    <section id="location" class="section location">
+      <h2 data-i18n="m_location">Location</h2>
+      <p class="sub" data-i18n="loc_p"></p>
+      <p class="address">📍 Rua Roraima, 1000 — Santa Maria, RS</p>
+      <div class="map">
+        <iframe
+          title="Map"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Rua+Roraima,+1000,+Santa+Maria,+RS&output=embed"></iframe>
+      </div>
+      <a class="btn btn-ghost" target="_blank" rel="noopener"
+         href="https://www.google.com/maps/search/?api=1&query=Rua+Roraima,+1000,+Santa+Maria,+RS"
+         data-i18n="btn_map">Open in Google Maps</a>
     </section>
   </main>
 
   <footer>
-    <p><strong>ChrisWorld</strong> — Portuguese for international students in Brazil.</p>
-    <p>Made &amp; hosted by <a href="/">OrcasDesk</a> · © <span id="year"></span></p>
+    <p><strong>ChrisWorld</strong> — <span data-i18n="footer_tag">Portuguese for international students in Brazil.</span></p>
+    <p><span data-i18n="footer_made">Made &amp; hosted by</span> <a href="https://www.orcasdesk.com">OrcasDesk</a> · © <span id="year"></span></p>
   </footer>
 
-  <a href="#contact" class="wa-float" aria-label="Talk to us on WhatsApp">💬</a>
+  <a href="#" class="wa-float phone-link" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
 
+  <script src="i18n.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
