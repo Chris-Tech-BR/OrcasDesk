@@ -7,6 +7,7 @@ const COUNTRIES = [
   { name: "Angola", flag: "🇦🇴", hello: "Olá! Bem-vindo ao Brasil — you already have a head start!" },
   { name: "Argentina", flag: "🇦🇷", hello: "¡Hola! Spanish speakers learn Portuguese fast — vamos!" },
   { name: "Bolivia", flag: "🇧🇴", hello: "¡Hola! Bienvenido a Brasil." },
+  { name: "Brazil", flag: "🇧🇷", hello: "Olá! Bora aprender inglês, espanhol ou francês?" },
   { name: "Cameroon", flag: "🇨🇲", hello: "Bonjour! Welcome to Brazil." },
   { name: "Cape Verde", flag: "🇨🇻", hello: "Olá! Let's polish your Brazilian accent." },
   { name: "Chile", flag: "🇨🇱", hello: "¡Hola! Bienvenido a Brasil." },
@@ -40,7 +41,15 @@ const COUNTRIES = [
   { name: "Other", flag: "🌍", hello: "Welcome to Brazil! 🇧🇷" }
 ];
 
-// ---------- Language ----------
+// Languages students can learn
+const LEARN = [
+  { value: "Portuguese", key: "lg_pt", flag: "🇧🇷" },
+  { value: "English", key: "lg_en", flag: "🇬🇧" },
+  { value: "Spanish", key: "lg_es", flag: "🇪🇸" },
+  { value: "French", key: "lg_fr", flag: "🇫🇷" }
+];
+
+// ---------- Site language ----------
 let lang = "en";
 const t = key => (I18N[key] ? I18N[key][LANGS.indexOf(lang)] : key);
 
@@ -54,6 +63,12 @@ function applyLang(newLang) {
   document.querySelectorAll("[data-lang]").forEach(b =>
     b.classList.toggle("active", b.dataset.lang === lang)
   );
+
+  // Translate the language options in the learn/teach selects
+  document.querySelectorAll(".learn-select option").forEach(o => {
+    const l = LEARN.find(x => x.value === o.value);
+    o.textContent = l ? `${l.flag} ${t(l.key)}` : t("select");
+  });
 
   // Placeholder option in country selects
   document.getElementById("country").options[0].textContent = t("select_country");
@@ -86,7 +101,31 @@ function setCountry(name) {
   const c = COUNTRIES.find(x => x.name === name);
   greeting.textContent = c ? `${c.flag} ${c.hello}` : "";
   allCountrySelects.forEach(s => (s.value = name));
+  // Brazilians don't need Portuguese — suggest English instead
+  if (name === "Brazil" && (!learnChoice || learnChoice === "Portuguese")) setLearn("English");
   try { localStorage.setItem("cw_country", name); } catch (e) {}
+}
+
+// ---------- Language to learn ----------
+let learnChoice = "";
+const learnSelects = document.querySelectorAll('.learn-select[name="learn"]');
+
+document.querySelectorAll(".learn-select").forEach(sel => {
+  sel.innerHTML = '<option value=""></option>' +
+    LEARN.map(l => `<option value="${l.value}"></option>`).join("");
+});
+learnSelects.forEach(s => s.addEventListener("change", e => setLearn(e.target.value)));
+document.querySelectorAll("[data-learn]").forEach(b =>
+  b.addEventListener("click", () => setLearn(b.dataset.learn))
+);
+
+function setLearn(value) {
+  learnChoice = value;
+  learnSelects.forEach(s => (s.value = value));
+  document.querySelectorAll("[data-learn]").forEach(b =>
+    b.classList.toggle("active", b.dataset.learn === value)
+  );
+  try { localStorage.setItem("cw_learn", value); } catch (e) {}
 }
 
 // ---------- Side menu ----------
@@ -155,6 +194,7 @@ function onSubmit(id, buildText) {
 
 onSubmit("enrollForm", f =>
 `Olá ChrisWorld! I want to join the 2-Day Plan (R$ 50 – Monday & Saturday, UFSM).
+Language to learn: ${val(f, "learn")}
 Name: ${val(f, "name")}
 Country: ${val(f, "country")}
 Contact: ${val(f, "contact")}
@@ -165,6 +205,7 @@ onSubmit("teachForm", f =>
 `Olá ChrisWorld! I'd like to apply to be a teacher.
 Name: ${val(f, "name")}
 Contact: ${val(f, "contact")}
+Wants to teach: ${val(f, "teachLang")}
 City: ${val(f, "city")}
 Languages: ${val(f, "languages")}
 Experience: ${val(f, "experience")}`);
@@ -180,6 +221,7 @@ const contactText = f =>
 `Olá ChrisWorld!
 Name: ${val(f, "name")}
 Country: ${val(f, "country")}
+Wants to learn: ${val(f, "learn")}
 Message: ${val(f, "message")}`;
 onSubmit("contactForm", contactText);
 
@@ -197,6 +239,8 @@ try {
 applyLang(startLang);
 
 try {
+  const savedLearn = localStorage.getItem("cw_learn");
+  if (savedLearn) setLearn(savedLearn);
   const savedCountry = localStorage.getItem("cw_country");
   if (savedCountry) setCountry(savedCountry);
 } catch (e) {}
