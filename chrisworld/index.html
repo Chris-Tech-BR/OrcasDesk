@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ChrisWorld — Learn Portuguese in Brazil | OrcasDesk</title>
-  <meta name="description" content="ChrisWorld: Portuguese classes for international students in Brazil. 2-day plan, Mondays & Saturdays at UFSM – R$ 50." />
+  <title>ChrisWorld — Learn Portuguese, English, Spanish &amp; French | OrcasDesk</title>
+  <meta name="description" content="ChrisWorld: language classes at UFSM — Portuguese for international students, English, Spanish and French for Brazilians. 2-day plan, Mondays & Saturdays – R$ 50." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -84,6 +84,14 @@
         <p class="lead" data-i18n="hero_lead">Practical Portuguese for university life, the bus, the market, the bank and new friends.</p>
 
         <div class="country-box">
+          <p class="box-label" data-i18n="learn_label">I want to learn</p>
+          <div class="learn-pick" role="group">
+            <button type="button" data-learn="Portuguese">🇧🇷 <span data-i18n="lg_pt">Portuguese</span></button>
+            <button type="button" data-learn="English">🇬🇧 <span data-i18n="lg_en">English</span></button>
+            <button type="button" data-learn="Spanish">🇪🇸 <span data-i18n="lg_es">Spanish</span></button>
+            <button type="button" data-learn="French">🇫🇷 <span data-i18n="lg_fr">French</span></button>
+          </div>
+
           <label for="country" data-i18n="country_label">Where are you from?</label>
           <select id="country"></select>
           <p id="greeting" class="greeting" aria-live="polite"></p>
@@ -154,10 +162,13 @@
         <label><span data-i18n="l_country">Country</span>
           <select name="country" class="country-select" required></select>
         </label>
+        <label><span data-i18n="l_learn">Language you want to learn</span>
+          <select name="learn" class="learn-select" required></select>
+        </label>
         <label><span data-i18n="l_contact">WhatsApp or e-mail</span>
           <input type="text" name="contact" required />
         </label>
-        <label><span data-i18n="l_level">Your Portuguese level</span>
+        <label><span data-i18n="l_level">Your level</span>
           <select name="level">
             <option data-i18n="lv1">Zero — total beginner</option>
             <option data-i18n="lv2">A little — I know some words</option>
@@ -204,6 +215,9 @@
           <label><span data-i18n="l_contact">WhatsApp or e-mail</span>
             <input type="text" name="contact" required />
           </label>
+          <label><span data-i18n="l_teach_lang">Language you want to teach</span>
+            <select name="teachLang" class="learn-select" required></select>
+          </label>
           <label><span data-i18n="l_city">City</span>
             <input type="text" name="city" placeholder="Santa Maria – RS" />
           </label>
@@ -234,6 +248,9 @@
               <select name="country" class="country-select"></select>
             </label>
           </div>
+          <label><span data-i18n="l_learn">Language you want to learn</span>
+            <select name="learn" class="learn-select"></select>
+          </label>
           <label><span data-i18n="l_message">Message</span>
             <textarea name="message" rows="4" required data-i18n-ph="ph_message"></textarea>
           </label>
@@ -282,6 +299,7 @@
     <section id="faq" class="section">
       <h2 data-i18n="m_faq">FAQ</h2>
       <div class="faq">
+        <details><summary data-i18n="q5"></summary><p data-i18n="a5"></p></details>
         <details><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
         <details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details>
         <details><summary data-i18n="q3"></summary><p data-i18n="a3"></p></details>
