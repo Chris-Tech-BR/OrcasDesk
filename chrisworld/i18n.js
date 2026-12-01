@@ -2,6 +2,62 @@
 const LANGS = ["en", "pt", "es", "fr"];
 
 const I18N = {
+  // Languages to learn
+  learn_label: [
+    "I want to learn",
+    "Quero aprender",
+    "Quiero aprender",
+    "Je veux apprendre"
+  ],
+  lg_pt: [
+    "Portuguese",
+    "Português",
+    "Portugués",
+    "Portugais"
+  ],
+  lg_en: [
+    "English",
+    "Inglês",
+    "Inglés",
+    "Anglais"
+  ],
+  lg_es: [
+    "Spanish",
+    "Espanhol",
+    "Español",
+    "Espagnol"
+  ],
+  lg_fr: [
+    "French",
+    "Francês",
+    "Francés",
+    "Français"
+  ],
+  l_learn: [
+    "Language you want to learn",
+    "Idioma que você quer aprender",
+    "Idioma que quieres aprender",
+    "Langue que vous voulez apprendre"
+  ],
+  l_teach_lang: [
+    "Language you want to teach",
+    "Idioma que você quer ensinar",
+    "Idioma que quieres enseñar",
+    "Langue que vous voulez enseigner"
+  ],
+  q5: [
+    "Which languages can I learn?",
+    "Quais idiomas posso aprender?",
+    "¿Qué idiomas puedo aprender?",
+    "Quelles langues puis-je apprendre ?"
+  ],
+  a5: [
+    "Portuguese, English, Spanish and French. The 2-day plan is R$ 50 for any of them.",
+    "Português, inglês, espanhol e francês. O plano de 2 dias custa R$ 50 para qualquer um deles.",
+    "Portugués, inglés, español y francés. El plan de 2 días cuesta R$ 50 para cualquiera de ellos.",
+    "Portugais, anglais, espagnol et français. La formule 2 jours coûte 50 R$ pour chacune."
+  ],
+
   top_by: ["A project by", "Um projeto da", "Un proyecto de", "Un projet de"],
 
   // Menu
@@ -17,18 +73,23 @@ const I18N = {
   lang_label: ["Language", "Idioma", "Idioma", "Langue"],
 
   // Hero
-  eyebrow: ["For international students in Brazil 🇧🇷", "Para estudantes internacionais no Brasil 🇧🇷", "Para estudiantes internacionales en Brasil 🇧🇷", "Pour les étudiants internationaux au Brésil 🇧🇷"],
+  eyebrow: [
+    "For international students in Brazil — and Brazilians too 🌍",
+    "Para estudantes internacionais no Brasil — e brasileiros também 🌍",
+    "Para estudiantes internacionales en Brasil — y brasileños también 🌍",
+    "Pour les étudiants internationaux au Brésil — et les Brésiliens aussi 🌍"
+  ],
   hero_h1: [
-    "Speak Portuguese <em>like you live here</em> — because you do.",
-    "Fale português <em>como quem mora aqui</em> — porque você mora.",
-    "Habla portugués <em>como si vivieras aquí</em> — porque vives aquí.",
-    "Parlez portugais <em>comme si vous viviez ici</em> — car c'est le cas."
+    "Learn a new language <em>with people who get it</em>.",
+    "Aprenda um novo idioma <em>com quem entende você</em>.",
+    "Aprende un nuevo idioma <em>con quien te entiende</em>.",
+    "Apprenez une nouvelle langue <em>avec ceux qui vous comprennent</em>."
   ],
   hero_lead: [
-    "Practical Portuguese for university life, the bus, the market, the bank and new friends.",
-    "Português prático para a vida na universidade, o ônibus, o mercado, o banco e novos amigos.",
-    "Portugués práctico para la universidad, el autobús, el mercado, el banco y nuevos amigos.",
-    "Du portugais pratique pour l'université, le bus, le marché, la banque et les nouveaux amis."
+    "Portuguese for international students. English, Spanish and French for Brazilians and anyone who wants to go further.",
+    "Português para estudantes internacionais. Inglês, espanhol e francês para brasileiros e para quem quer ir mais longe.",
+    "Portugués para estudiantes internacionales. Inglés, español y francés para brasileños y para quien quiera ir más lejos.",
+    "Portugais pour les étudiants internationaux. Anglais, espagnol et français pour les Brésiliens et tous ceux qui veulent aller plus loin."
   ],
   country_label: ["Where are you from?", "De onde você é?", "¿De dónde eres?", "D'où venez-vous ?"],
   select_country: ["Select your country…", "Selecione seu país…", "Selecciona tu país…", "Choisissez votre pays…"],
@@ -37,19 +98,24 @@ const I18N = {
   cta_talk: ["Talk to us", "Fale conosco", "Habla con nosotros", "Parlez-nous"],
 
   // How it works
-  s1t: ["Pick your country", "Escolha seu país", "Elige tu país", "Choisissez votre pays"],
+  s1t: [
+    "Pick your language",
+    "Escolha seu idioma",
+    "Elige tu idioma",
+    "Choisissez votre langue"
+  ],
   s1p: [
-    "We understand where you're coming from and teach with that in mind.",
-    "Entendemos de onde você vem e ensinamos pensando nisso.",
-    "Entendemos de dónde vienes y enseñamos pensando en eso.",
-    "Nous comprenons d'où vous venez et enseignons en conséquence."
+    "Choose what you want to learn and tell us where you're from — we teach with that in mind.",
+    "Escolha o que quer aprender e diga de onde você é — ensinamos pensando nisso.",
+    "Elige lo que quieres aprender y dinos de dónde eres — enseñamos pensando en eso.",
+    "Choisissez ce que vous voulez apprendre et dites-nous d'où vous venez — nous enseignons en conséquence."
   ],
   s2t: ["Come on Monday & Saturday", "Venha na segunda e no sábado", "Ven el lunes y el sábado", "Venez lundi et samedi"],
   s2p: [
-    "Two in-person classes at UFSM (School Arena), focused on real life in Brazil.",
-    "Duas aulas presenciais na UFSM (School Arena), focadas na vida real no Brasil.",
-    "Dos clases presenciales en la UFSM (School Arena), enfocadas en la vida real en Brasil.",
-    "Deux cours en présentiel à l'UFSM (School Arena), centrés sur la vie réelle au Brésil."
+    "Two in-person classes at UFSM (School Arena), focused on real-life situations.",
+    "Duas aulas presenciais na UFSM (School Arena), focadas em situações da vida real.",
+    "Dos clases presenciales en la UFSM (School Arena), enfocadas en situaciones reales.",
+    "Deux cours en présentiel à l'UFSM (School Arena), centrés sur des situations réelles."
   ],
   s3t: ["Start talking", "Comece a falar", "Empieza a hablar", "Commencez à parler"],
   s3p: [
@@ -67,22 +133,22 @@ const I18N = {
   where_label: ["Where", "Onde", "Dónde", "Où"],
   where_val: ["In person · UFSM – School Arena", "Presencial · UFSM – School Arena", "Presencial · UFSM – School Arena", "En présentiel · UFSM – School Arena"],
   f1: [
-    "Survival Portuguese: greetings, numbers, directions, shopping",
-    "Português de sobrevivência: cumprimentos, números, direções, compras",
-    "Portugués básico: saludos, números, direcciones, compras",
-    "Portugais de survie : salutations, nombres, directions, achats"
+    "Essential phrases: greetings, numbers, directions, shopping",
+    "Frases essenciais: cumprimentos, números, direções, compras",
+    "Frases esenciales: saludos, números, direcciones, compras",
+    "Phrases essentielles : salutations, nombres, directions, achats"
   ],
   f2: [
-    "University vocabulary (RU, matrícula, prova, aula…)",
-    "Vocabulário da universidade (RU, matrícula, prova, aula…)",
-    "Vocabulario universitario (RU, matrícula, prova, aula…)",
-    "Vocabulaire universitaire (RU, matrícula, prova, aula…)"
+    "Vocabulary for university, work and daily life",
+    "Vocabulário para a universidade, o trabalho e o dia a dia",
+    "Vocabulario para la universidad, el trabajo y el día a día",
+    "Vocabulaire pour l'université, le travail et la vie quotidienne"
   ],
   f3: [
-    "Pronunciation practice for Brazilian sounds",
-    "Prática de pronúncia dos sons brasileiros",
-    "Práctica de pronunciación de los sonidos brasileños",
-    "Pratique de la prononciation brésilienne"
+    "Pronunciation practice",
+    "Prática de pronúncia",
+    "Práctica de pronunciación",
+    "Pratique de la prononciation"
   ],
   f4: ["Phrase guide to keep", "Guia de frases para levar", "Guía de frases para llevar", "Guide de phrases à garder"],
 
@@ -91,7 +157,12 @@ const I18N = {
   l_name: ["Full name", "Nome completo", "Nombre completo", "Nom complet"],
   l_country: ["Country", "País", "País", "Pays"],
   l_contact: ["WhatsApp or e-mail", "WhatsApp ou e-mail", "WhatsApp o e-mail", "WhatsApp ou e-mail"],
-  l_level: ["Your Portuguese level", "Seu nível de português", "Tu nivel de portugués", "Votre niveau de portugais"],
+  l_level: [
+    "Your level",
+    "Seu nível",
+    "Tu nivel",
+    "Votre niveau"
+  ],
   lv1: ["Zero — total beginner", "Zero — iniciante total", "Cero — principiante total", "Zéro — grand débutant"],
   lv2: ["A little — I know some words", "Um pouco — sei algumas palavras", "Un poco — sé algunas palabras", "Un peu — je connais quelques mots"],
   lv3: ["Basic — simple conversations", "Básico — conversas simples", "Básico — conversaciones simples", "Basique — conversations simples"],
@@ -103,33 +174,33 @@ const I18N = {
 
   // About
   about_p1: [
-    "ChrisWorld was started by Chris, an international student at UFSM who knows what it's like to arrive in Brazil without speaking the language.",
-    "O ChrisWorld foi criado por Chris, estudante internacional da UFSM que sabe como é chegar ao Brasil sem falar a língua.",
-    "ChrisWorld fue creado por Chris, estudiante internacional de la UFSM que sabe lo que es llegar a Brasil sin hablar el idioma.",
-    "ChrisWorld a été créé par Chris, étudiant international à l'UFSM qui sait ce que c'est d'arriver au Brésil sans parler la langue."
+    "ChrisWorld was started by Chris, an international student at UFSM who knows what it's like to live in a new language every day.",
+    "O ChrisWorld foi criado por Chris, estudante internacional da UFSM que sabe como é viver em um novo idioma todos os dias.",
+    "ChrisWorld fue creado por Chris, estudiante internacional de la UFSM que sabe lo que es vivir en un idioma nuevo cada día.",
+    "ChrisWorld a été créé par Chris, étudiant international à l'UFSM qui sait ce que c'est de vivre chaque jour dans une nouvelle langue."
   ],
   about_p2: [
-    "Our goal is simple: help you feel at home faster — in class, on the street and with new friends.",
-    "Nosso objetivo é simples: ajudar você a se sentir em casa mais rápido — na aula, na rua e com novos amigos.",
-    "Nuestro objetivo es simple: ayudarte a sentirte en casa más rápido — en clase, en la calle y con nuevos amigos.",
-    "Notre objectif est simple : vous aider à vous sentir chez vous plus vite — en cours, dans la rue et avec de nouveaux amis."
+    "We bring people together: foreigners learning Portuguese and Brazilians learning English, Spanish and French — in class and beyond.",
+    "Unimos pessoas: estrangeiros aprendendo português e brasileiros aprendendo inglês, espanhol e francês — na aula e fora dela.",
+    "Unimos personas: extranjeros aprendiendo portugués y brasileños aprendiendo inglés, español y francés — en clase y fuera de ella.",
+    "Nous rassemblons les gens : des étrangers qui apprennent le portugais et des Brésiliens qui apprennent l'anglais, l'espagnol et le français — en cours et au-delà."
   ],
 
   // Teach
   teach_title: ["Want to teach with us?", "Quer ensinar com a gente?", "¿Quieres enseñar con nosotros?", "Envie d'enseigner avec nous ?"],
   teach_p: [
-    "Fluent in Portuguese and speak another language too? Help international students feel at home.",
-    "Fala português fluente e também outro idioma? Ajude estudantes internacionais a se sentirem em casa.",
-    "¿Hablas portugués con fluidez y otro idioma? Ayuda a estudiantes internacionales a sentirse en casa.",
-    "Vous parlez couramment portugais et une autre langue ? Aidez les étudiants internationaux à se sentir chez eux."
+    "Speak Portuguese, English, Spanish or French well? Teach it to students who really need it.",
+    "Fala bem português, inglês, espanhol ou francês? Ensine para estudantes que realmente precisam.",
+    "¿Hablas bien portugués, inglés, español o francés? Enséñalo a estudiantes que realmente lo necesitan.",
+    "Vous parlez bien portugais, anglais, espagnol ou français ? Enseignez-le à des étudiants qui en ont vraiment besoin."
   ],
   t1: ["Classes on Mondays & Saturdays at UFSM", "Aulas às segundas e sábados na UFSM", "Clases los lunes y sábados en la UFSM", "Cours les lundis et samedis à l'UFSM"],
   t2: ["Meet students from all over the world", "Conheça estudantes do mundo todo", "Conoce estudiantes de todo el mundo", "Rencontrez des étudiants du monde entier"],
   t3: [
-    "A plus if you speak English, French, Spanish or Arabic",
-    "Diferencial se você fala inglês, francês, espanhol ou árabe",
-    "Un plus si hablas inglés, francés, español o árabe",
-    "Un plus si vous parlez anglais, français, espagnol ou arabe"
+    "Native speakers of English, Spanish and French are very welcome",
+    "Falantes nativos de inglês, espanhol e francês são muito bem-vindos",
+    "Hablantes nativos de inglés, español y francés son muy bienvenidos",
+    "Les locuteurs natifs d'anglais, d'espagnol et de français sont les bienvenus"
   ],
   teach_form: ["Apply to be a teacher", "Candidate-se a professor", "Postúlate como profesor", "Postulez comme professeur"],
   l_city: ["City", "Cidade", "Ciudad", "Ville"],
@@ -196,12 +267,17 @@ const I18N = {
     "Después de inscribirte, te enviamos los datos de pago por WhatsApp.",
     "Après l'inscription, nous vous envoyons les informations de paiement sur WhatsApp."
   ],
-  q4: ["I don't speak any Portuguese. Can I join?", "Não falo nada de português. Posso participar?", "No hablo nada de portugués. ¿Puedo participar?", "Je ne parle pas du tout portugais. Puis-je participer ?"],
+  q4: [
+    "I'm a total beginner. Can I join?",
+    "Sou iniciante total. Posso participar?",
+    "Soy principiante total. ¿Puedo participar?",
+    "Je suis grand débutant. Puis-je participer ?"
+  ],
   a4: [
-    "Yes! The 2-day plan is made for beginners.",
-    "Sim! O plano de 2 dias é feito para iniciantes.",
-    "¡Sí! El plan de 2 días está hecho para principiantes.",
-    "Oui ! La formule 2 jours est faite pour les débutants."
+    "Yes! The 2-day plan is made for beginners in any of our languages.",
+    "Sim! O plano de 2 dias é feito para iniciantes em qualquer um dos nossos idiomas.",
+    "¡Sí! El plan de 2 días está hecho para principiantes en cualquiera de nuestros idiomas.",
+    "Oui ! La formule 2 jours est faite pour les débutants, dans toutes nos langues."
   ],
 
   // Location
@@ -210,10 +286,10 @@ const I18N = {
 
   // Footer
   footer_tag: [
-    "Portuguese for international students in Brazil.",
-    "Português para estudantes internacionais no Brasil.",
-    "Portugués para estudiantes internacionales en Brasil.",
-    "Du portugais pour les étudiants internationaux au Brésil."
+    "Language classes for international students and Brazilians.",
+    "Aulas de idiomas para estudantes internacionais e brasileiros.",
+    "Clases de idiomas para estudiantes internacionales y brasileños.",
+    "Cours de langues pour étudiants internationaux et Brésiliens."
   ],
   footer_made: ["Made & hosted by", "Feito e hospedado pela", "Hecho y alojado por", "Conçu et hébergé par"],
 
