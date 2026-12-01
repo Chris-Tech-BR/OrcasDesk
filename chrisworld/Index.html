@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChrisWorld — Learn Portuguese in Brazil | OrcasDesk</title>
+  <meta name="description" content="ChrisWorld: Portuguese lessons for international students living in Brazil. 2-day plan for R$ 50." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top bar back to OrcasDesk -->
+  <div class="topbar">
+    <a href="/">← OrcasDesk</a>
+    <span>ChrisWorld is a project hosted by OrcasDesk</span>
+  </div>
+
+  <header class="nav">
+    <a href="#top" class="logo">Chris<span>World</span></a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="links">
+      <a href="#how">How it works</a>
+      <a href="#plan">Plan</a>
+      <a href="#teach">Teach with us</a>
+      <a href="#contact" class="btn btn-small">Talk to us</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">For international students in Brazil 🇧🇷</p>
+        <h1>Speak Portuguese <em>like you live here</em> — because you do.</h1>
+        <p class="lead">Practical Portuguese for university life, the bus, the market, the bank and new friends. Taught by people who were once new to Brazil too.</p>
+
+        <div class="country-box">
+          <label for="country">Where are you from?</label>
+          <select id="country">
+            <option value="">Select your country…</option>
+          </select>
+          <p id="greeting" class="greeting" aria-live="polite"></p>
+        </div>
+
+        <div class="hero-cta">
+          <a href="#plan" class="btn">Start the 2-day plan — R$ 50</a>
+          <a href="#contact" class="btn btn-ghost">Talk to us</a>
+        </div>
+      </div>
+
+      <div class="hero-card" aria-hidden="true">
+        <div class="bubble b1">Oi! Tudo bem?</div>
+        <div class="bubble b2">Tudo ótimo! 😄</div>
+        <div class="bubble b3">Quanto custa?</div>
+        <div class="bubble b4">Valeu, até mais!</div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="section">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="num">1</span>
+          <h3>Pick your country</h3>
+          <p>We match you with a teacher who understands your language and where you're coming from.</p>
+        </div>
+        <div class="step">
+          <span class="num">2</span>
+          <h3>Book 2 days</h3>
+          <p>Two focused sessions built around your real life in Brazil — classes, paperwork, daily errands.</p>
+        </div>
+        <div class="step">
+          <span class="num">3</span>
+          <h3>Start talking</h3>
+          <p>Leave with phrases you'll use the same day, plus a short guide to keep practicing.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAN -->
+    <section id="plan" class="section plan-section">
+      <div class="plan-card">
+        <p class="tag">Most popular</p>
+        <h2>2-Day Starter Plan</h2>
+        <p class="price"><span>R$</span>50</p>
+        <p class="price-note">one-time payment · 2 sessions</p>
+        <ul class="features">
+          <li>2 live lessons with a teacher</li>
+          <li>Survival Portuguese: greetings, numbers, directions, shopping</li>
+          <li>University vocabulary (RU, matrícula, prova, aula…)</li>
+          <li>Pronunciation practice for Brazilian sounds</li>
+          <li>PDF phrase guide to keep</li>
+        </ul>
+      </div>
+
+      <form id="enrollForm" class="form-card" novalidate>
+        <h3>Book your 2 days</h3>
+        <label>Full name
+          <input type="text" name="name" required />
+        </label>
+        <label>Country
+          <select name="country" id="enrollCountry" required></select>
+        </label>
+        <label>WhatsApp or e-mail
+          <input type="text" name="contact" required />
+        </label>
+        <label>Your Portuguese level
+          <select name="level">
+            <option>Zero — I'm a total beginner</option>
+            <option>A little — I know some words</option>
+            <option>Basic — I can have simple conversations</option>
+          </select>
+        </label>
+        <label>Preferred days
+          <input type="text" name="days" placeholder="e.g. Saturday and Sunday mornings" />
+        </label>
+        <button type="submit" class="btn">Book via WhatsApp</button>
+        <p class="form-msg" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- TEACH -->
+    <section id="teach" class="section">
+      <div class="split">
+        <div>
+          <h2>Want to teach with us?</h2>
+          <p>Are you Brazilian or fluent in Portuguese and speak another language too? Help international students feel at home — and earn on your own schedule.</p>
+          <ul class="checks">
+            <li>Flexible hours</li>
+            <li>Online or in person</li>
+            <li>Bonus if you speak English, French, Spanish, Arabic or another language</li>
+          </ul>
+        </div>
+
+        <form id="teachForm" class="form-card" novalidate>
+          <h3>Apply to be a teacher</h3>
+          <label>Full name
+            <input type="text" name="name" required />
+          </label>
+          <label>WhatsApp or e-mail
+            <input type="text" name="contact" required />
+          </label>
+          <label>City
+            <input type="text" name="city" placeholder="e.g. Santa Maria – RS" />
+          </label>
+          <label>Languages you speak
+            <input type="text" name="languages" placeholder="e.g. Portuguese, English" required />
+          </label>
+          <label>Teaching experience
+            <textarea name="experience" rows="3" placeholder="Tell us a little about yourself"></textarea>
+          </label>
+          <button type="submit" class="btn">Send application</button>
+          <p class="form-msg" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact">
+      <h2>Talk to us</h2>
+      <p>Questions about the R$ 50 plan, schedules or anything else? We reply fast on WhatsApp.</p>
+
+      <form id="contactForm" class="form-card wide" novalidate>
+        <div class="row">
+          <label>Name
+            <input type="text" name="name" required />
+          </label>
+          <label>Country
+            <select name="country" id="contactCountry"></select>
+          </label>
+        </div>
+        <label>Message
+          <textarea name="message" rows="4" required placeholder="Hi! I'd like to know more about the 2-day plan…"></textarea>
+        </label>
+        <div class="row-buttons">
+          <button type="submit" class="btn">Send on WhatsApp</button>
+          <button type="button" id="emailBtn" class="btn btn-ghost">Send by e-mail</button>
+        </div>
+        <p class="form-msg" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>ChrisWorld</strong> — Portuguese for international students in Brazil.</p>
+    <p>Made &amp; hosted by <a href="/">OrcasDesk</a> · © <span id="year"></span></p>
+  </footer>
+
+  <a href="#contact" class="wa-float" aria-label="Talk to us on WhatsApp">💬</a>
+
+  <script src="script.js"></script>
+</body>
+</html>
