@@ -1,6 +1,6 @@
 // ====== SETTINGS — change these ======
-const WHATSAPP_NUMBER = "5555999999999"; // country code + DDD + number, digits only
-const CONTACT_EMAIL = "contato@orcasdesk.com";
+const WHATSAPP_NUMBER = "5555996689852"; // country code + DDD + number, digits only
+const CONTACT_EMAIL = "christech.sm@gmail.com";
 // =====================================
 
 // Countries with a greeting in a local language
