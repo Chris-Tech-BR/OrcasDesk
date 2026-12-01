@@ -1,14 +1,13 @@
-// ====== SETTINGS — change these ======
-const WHATSAPP_NUMBER = "5555996689852"; // country code + DDD + number, digits only
+// ====== CONTACT SETTINGS ======
+const WHATSAPP_NUMBER = "5555996689852";       // (55) 99668-9852 with Brazil code 55
 const CONTACT_EMAIL = "christech.sm@gmail.com";
-// =====================================
+// ==============================
 
-// Countries with a greeting in a local language
 const COUNTRIES = [
   { name: "Angola", flag: "🇦🇴", hello: "Olá! Bem-vindo ao Brasil — you already have a head start!" },
   { name: "Argentina", flag: "🇦🇷", hello: "¡Hola! Spanish speakers learn Portuguese fast — vamos!" },
-  { name: "Bolivia", flag: "🇧🇴", hello: "¡Hola! Bienvenido. Let's make Portuguese easy." },
-  { name: "Cameroon", flag: "🇨🇲", hello: "Bonjour! Welcome — let's learn Portuguese together." },
+  { name: "Bolivia", flag: "🇧🇴", hello: "¡Hola! Bienvenido a Brasil." },
+  { name: "Cameroon", flag: "🇨🇲", hello: "Bonjour! Welcome to Brazil." },
   { name: "Cape Verde", flag: "🇨🇻", hello: "Olá! Let's polish your Brazilian accent." },
   { name: "Chile", flag: "🇨🇱", hello: "¡Hola! Bienvenido a Brasil." },
   { name: "China", flag: "🇨🇳", hello: "你好! Welcome to Brazil." },
@@ -18,7 +17,7 @@ const COUNTRIES = [
   { name: "France", flag: "🇫🇷", hello: "Bonjour! Bienvenue au Brésil." },
   { name: "Germany", flag: "🇩🇪", hello: "Hallo! Willkommen in Brasilien." },
   { name: "Ghana", flag: "🇬🇭", hello: "Akwaaba! Welcome to Brazil." },
-  { name: "Guinea-Bissau", flag: "🇬🇼", hello: "Olá! Welcome — let's sound Brazilian." },
+  { name: "Guinea-Bissau", flag: "🇬🇼", hello: "Olá! Let's polish your Brazilian accent." },
   { name: "Haiti", flag: "🇭🇹", hello: "Bonjou! Byenveni nan Brezil." },
   { name: "India", flag: "🇮🇳", hello: "Namaste! Welcome to Brazil." },
   { name: "Italy", flag: "🇮🇹", hello: "Ciao! Benvenuto in Brasile." },
@@ -38,54 +37,94 @@ const COUNTRIES = [
   { name: "United States", flag: "🇺🇸", hello: "Hello! Welcome to Brazil." },
   { name: "Uruguay", flag: "🇺🇾", hello: "¡Hola! Bienvenido a Brasil." },
   { name: "Venezuela", flag: "🇻🇪", hello: "¡Hola! Bienvenido a Brasil." },
-  { name: "Other", flag: "🌍", hello: "Welcome to Brazil! Tell us where you're from." }
+  { name: "Other", flag: "🌍", hello: "Welcome to Brazil! 🇧🇷" }
 ];
 
-// Fill every country <select>
-const selects = [
-  document.getElementById("country"),
-  document.getElementById("enrollCountry"),
-  document.getElementById("contactCountry")
-];
-selects.forEach((sel, i) => {
-  if (i > 0) sel.innerHTML = '<option value="">Select…</option>';
+// ---------- Language ----------
+let lang = "en";
+const t = key => (I18N[key] ? I18N[key][LANGS.indexOf(lang)] : key);
+
+function applyLang(newLang) {
+  lang = LANGS.includes(newLang) ? newLang : "en";
+  document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
+
+  document.querySelectorAll("[data-i18n]").forEach(el => (el.textContent = t(el.dataset.i18n)));
+  document.querySelectorAll("[data-i18n-html]").forEach(el => (el.innerHTML = t(el.dataset.i18nHtml)));
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => (el.placeholder = t(el.dataset.i18nPh)));
+  document.querySelectorAll("[data-lang]").forEach(b =>
+    b.classList.toggle("active", b.dataset.lang === lang)
+  );
+
+  // Placeholder option in country selects
+  document.getElementById("country").options[0].textContent = t("select_country");
+  document.querySelectorAll(".country-select").forEach(s => (s.options[0].textContent = t("select")));
+
+  try { localStorage.setItem("cw_lang", lang); } catch (e) {}
+}
+
+document.querySelectorAll("[data-lang]").forEach(b =>
+  b.addEventListener("click", () => applyLang(b.dataset.lang))
+);
+
+// ---------- Countries ----------
+const heroSelect = document.getElementById("country");
+const allCountrySelects = [heroSelect, ...document.querySelectorAll(".country-select")];
+const greeting = document.getElementById("greeting");
+
+allCountrySelects.forEach(sel => {
+  sel.innerHTML = '<option value=""></option>';
   COUNTRIES.forEach(c => {
     const opt = document.createElement("option");
     opt.value = c.name;
     opt.textContent = `${c.flag} ${c.name}`;
     sel.appendChild(opt);
   });
+  sel.addEventListener("change", e => setCountry(e.target.value));
 });
-
-// Hero country picker: greeting + sync with forms + remember choice
-const heroSelect = document.getElementById("country");
-const greeting = document.getElementById("greeting");
 
 function setCountry(name) {
   const c = COUNTRIES.find(x => x.name === name);
   greeting.textContent = c ? `${c.flag} ${c.hello}` : "";
-  selects.forEach(s => (s.value = name));
+  allCountrySelects.forEach(s => (s.value = name));
   try { localStorage.setItem("cw_country", name); } catch (e) {}
 }
-selects.forEach(s => s.addEventListener("change", e => setCountry(e.target.value)));
 
-try {
-  const saved = localStorage.getItem("cw_country");
-  if (saved) setCountry(saved);
-} catch (e) {}
-
-// Mobile menu
+// ---------- Side menu ----------
+const drawer = document.getElementById("drawer");
+const overlay = document.querySelector(".overlay");
 const menuBtn = document.querySelector(".menu-btn");
-const links = document.querySelector(".links");
-menuBtn.addEventListener("click", () => {
-  const open = links.classList.toggle("open");
-  menuBtn.setAttribute("aria-expanded", open);
-});
-links.querySelectorAll("a").forEach(a =>
-  a.addEventListener("click", () => links.classList.remove("open"))
-);
 
-// Helpers
+function openMenu() {
+  drawer.classList.add("open");
+  drawer.setAttribute("aria-hidden", "false");
+  overlay.hidden = false;
+  menuBtn.setAttribute("aria-expanded", "true");
+  document.body.style.overflow = "hidden";
+}
+function closeMenu() {
+  drawer.classList.remove("open");
+  drawer.setAttribute("aria-hidden", "true");
+  overlay.hidden = true;
+  menuBtn.setAttribute("aria-expanded", "false");
+  document.body.style.overflow = "";
+}
+menuBtn.addEventListener("click", openMenu);
+document.querySelector(".close-btn").addEventListener("click", closeMenu);
+overlay.addEventListener("click", closeMenu);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
+drawer.querySelectorAll(".drawer-links a").forEach(a => a.addEventListener("click", closeMenu));
+
+// ---------- Contact links ----------
+document.querySelectorAll(".phone-link").forEach(a => {
+  a.href = `https://wa.me/${WHATSAPP_NUMBER}`;
+  a.target = "_blank";
+  a.rel = "noopener";
+});
+document.querySelectorAll(".email-link").forEach(a => (a.href = `mailto:${CONTACT_EMAIL}`));
+
+// ---------- Forms ----------
+const val = (f, name) => (f.elements[name]?.value || "").trim() || "-";
+
 function validate(form) {
   let ok = true;
   form.querySelectorAll("[required]").forEach(el => {
@@ -94,68 +133,72 @@ function validate(form) {
     if (empty) ok = false;
   });
   const msg = form.querySelector(".form-msg");
-  msg.className = "form-msg " + (ok ? "" : "error");
-  msg.textContent = ok ? "" : "Please fill in the required fields.";
+  msg.className = "form-msg" + (ok ? "" : " error");
+  msg.textContent = ok ? "" : t("err_required");
   return ok;
 }
 
-function openWhatsApp(text, form) {
-  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-  window.open(url, "_blank");
+function sendWhatsApp(text, form) {
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
   const msg = form.querySelector(".form-msg");
   msg.className = "form-msg ok";
-  msg.textContent = "Opening WhatsApp… just press send! ✅";
+  msg.textContent = t("ok_wa");
 }
 
-const val = (form, name) => (form.elements[name]?.value || "").trim() || "-";
+function onSubmit(id, buildText) {
+  const form = document.getElementById(id);
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (validate(form)) sendWhatsApp(buildText(form), form);
+  });
+}
 
-// Enrollment (2-day plan, R$ 50)
-document.getElementById("enrollForm").addEventListener("submit", e => {
-  e.preventDefault();
-  const f = e.target;
-  if (!validate(f)) return;
-  openWhatsApp(
-`Olá ChrisWorld! I want the 2-Day Plan (R$ 50).
+onSubmit("enrollForm", f =>
+`Olá ChrisWorld! I want to join the 2-Day Plan (R$ 50 – Monday & Saturday, UFSM).
 Name: ${val(f, "name")}
 Country: ${val(f, "country")}
 Contact: ${val(f, "contact")}
 Level: ${val(f, "level")}
-Preferred days: ${val(f, "days")}`, f);
-});
+Start: ${val(f, "start")}`);
 
-// Teacher application
-document.getElementById("teachForm").addEventListener("submit", e => {
-  e.preventDefault();
-  const f = e.target;
-  if (!validate(f)) return;
-  openWhatsApp(
+onSubmit("teachForm", f =>
 `Olá ChrisWorld! I'd like to apply to be a teacher.
 Name: ${val(f, "name")}
 Contact: ${val(f, "contact")}
 City: ${val(f, "city")}
 Languages: ${val(f, "languages")}
-Experience: ${val(f, "experience")}`, f);
-});
+Experience: ${val(f, "experience")}`);
 
-// Talk to us
+onSubmit("reportForm", f =>
+`⚠️ ChrisWorld – PROBLEM REPORT
+About: ${val(f, "type")}
+What happened: ${val(f, "details")}
+Contact: ${val(f, "contact")}`);
+
 const contactForm = document.getElementById("contactForm");
 const contactText = f =>
 `Olá ChrisWorld!
 Name: ${val(f, "name")}
 Country: ${val(f, "country")}
 Message: ${val(f, "message")}`;
-
-contactForm.addEventListener("submit", e => {
-  e.preventDefault();
-  if (!validate(contactForm)) return;
-  openWhatsApp(contactText(contactForm), contactForm);
-});
+onSubmit("contactForm", contactText);
 
 document.getElementById("emailBtn").addEventListener("click", () => {
   if (!validate(contactForm)) return;
-  const subject = encodeURIComponent("ChrisWorld — question about the 2-day plan");
+  const subject = encodeURIComponent("ChrisWorld — Contact");
   window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${encodeURIComponent(contactText(contactForm))}`;
 });
 
-// Footer year
+// ---------- Start ----------
+let startLang = "en";
+try {
+  startLang = localStorage.getItem("cw_lang") || (navigator.language || "en").slice(0, 2);
+} catch (e) {}
+applyLang(startLang);
+
+try {
+  const savedCountry = localStorage.getItem("cw_country");
+  if (savedCountry) setCountry(savedCountry);
+} catch (e) {}
+
 document.getElementById("year").textContent = new Date().getFullYear();
